@@ -456,6 +456,18 @@ export default function AgentPortal({ view = 'join' }: { view?: AgentPortalView 
             <strong>DEVELOPMENT PREVIEW</strong>
             <span>Sample records only. Supabase is not configured, so sign-in, writes, offer acceptance, and permissions are disabled.</span>
           </div>
+          <section className="hm-dashboard-welcome" id="agent-dashboard-top">
+            <div><span className="agent-eyebrow">YOUR HAMLET WORKSPACE</span><h2>Welcome back, {dashboard.profile?.display_name || 'there'}.</h2><p>{dashboard.profile?.role === 'admin' ? 'Here is what needs your attention across HAMLET.' : dashboard.profile?.role === 'owner' ? 'Manage your properties, partners and bookings from one place.' : 'Keep track of your listings, offers and bookings.'}</p></div>
+            <a href="#agent-listings" className="hm-dashboard-primary-action">Open my properties <span>→</span></a>
+          </section>
+          <nav className="hm-dashboard-nav" aria-label="Workspace sections">
+            <a href="#agent-listings">Properties</a><a href="#agent-bookings">Bookings</a><a href="#agent-partners">Partners</a><a href="#agent-earnings">Earnings</a><a href="#agent-notifications">Notifications</a>
+          </nav>
+          <div className="hm-dashboard-metrics">
+            <article><span>Properties visible</span><strong>{dashboard.listings.length}</strong><small>Based on your access</small></article>
+            <article><span>Booking records</span><strong>{dashboard.earnings.length}</strong><small>Visible booking records</small></article>
+            <article><span>Unread updates</span><strong>{dashboard.notifications.filter((item) => !item.read_at).length}</strong><small>Needs your attention</small></article>
+          </div>
           <div className="agent-workspace-grid">
             <article className="agent-panel">
               <h3>Partner registration and onboarding</h3>
