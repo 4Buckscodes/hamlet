@@ -542,7 +542,7 @@ export default function AgentPortal({ view = 'join' }: { view?: AgentPortalView 
             {(dashboard.profile?.role === 'admin' || dashboard.profile?.role === 'owner' || dashboard.profile?.role === 'agent') && <BookingRequestQueue role={dashboard.profile.role} partnerActive={dashboard.profile.role === 'admin' || dashboard.profile.account_status === 'active'} />}
 
 
-            {(dashboard.profile?.account_status === 'active' && (dashboard.profile?.role === 'owner' || dashboard.profile?.role === 'agent')) && <form className="agent-panel agent-wide-panel hm-full-property-form" onSubmit={handlePropertySubmit}>
+            {(dashboard.profile?.account_status === 'active' && (dashboard.profile?.role === 'owner' || dashboard.profile?.role === 'agent')) && <form id="agent-submit-property" className="agent-panel agent-wide-panel hm-full-property-form" onSubmit={handlePropertySubmit}>
               <h3>Submit a property</h3>
               <p>Complete the full property intake here. Submissions stay private to authorised reviewers until HAMLET completes its checks and approves publication.</p>
               <label className="agent-field"><span>Property title</span><input required disabled={dashboard.profile?.account_status !== 'active'} value={propertyForm.title} onChange={(event) => setPropertyForm({ ...propertyForm, title: event.target.value })} /></label>
