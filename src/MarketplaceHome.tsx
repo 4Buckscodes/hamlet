@@ -225,48 +225,34 @@ export default function MarketplaceHome({ page = 'home' }: { page?: HomePage }) 
         {page === 'how-it-works' && <HowItWorks />}
 
         {page === 'home' && (
-        <section className="hm-hero">
+        <section className="hm-hero hm-hero-refresh">
           <div className="hm-hero-copy">
-            <span className="hm-eyebrow"><span /> BETTER STAYS. REAL ACCOUNTABILITY.</span>
-            <h1>Feel at home.<br /><em>Stay with confidence.</em></h1>
-            <p>Discover Lagos shortlets with clearer information, accountable people, and a better way to find your next stay.</p>
+            <span className="hm-eyebrow"><span /> HAMLET · YOUR STAY, SORTED</span>
+            <h1>Find a place<br /><em>where you belong.</em></h1>
+            <p>Good places. Clear prices. Easy booking.</p>
           </div>
-          <div className="hm-hero-image" role="img" aria-label="Sunlit contemporary living room">
-            <div className="hm-image-caption">
-              <span className="hm-caption-kicker">YOUR NEXT STAY, THOUGHTFULLY FOUND</span>
-              <strong>Good spaces.<br />Clear expectations.</strong>
+          <div className="hm-hero-right">
+            <div className="hm-hero-image" role="img" aria-label="Welcoming contemporary shortlet living room" />
+            <div className="hm-search-wrap hm-search-in-hero" aria-label="Find a stay">
+              <form className="hm-search" onSubmit={(event) => { event.preventDefault(); window.location.assign(`/explore?q=${encodeURIComponent(query.trim())}`) }}>
+                <label className="hm-search-field hm-destination"><span>City</span><select value={city} onChange={(event) => setCity(event.target.value)} aria-label="Choose city"><option>Lagos</option></select></label>
+                <label className="hm-search-field hm-search-text"><span>Area or stay</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Try Lekki, Ikeja..." aria-label="Search area or stay" /></label>
+                <label className="hm-search-field hm-guests"><span>Guests</span><select aria-label="Choose guest group" defaultValue="Any group"><option>Any group</option><option>Solo traveller</option><option>Couple</option><option>Family</option><option>Friends</option><option>Business</option></select></label>
+                <button className="hm-search-submit" type="submit"><span>⌕</span><span className="hm-search-button-text">Search stays</span></button>
+              </form>
             </div>
           </div>
         </section>
         )}
 
-        {page !== 'how-it-works' && (
-        <section className={page === 'explore' ? 'hm-search-wrap hm-search-standalone' : 'hm-search-wrap'} aria-label="Find a stay">
-          <form className="hm-search" onSubmit={(event) => { event.preventDefault(); if (page === 'home') window.location.assign(`/explore?q=${encodeURIComponent(query.trim())}`) }}>
-            <label className="hm-search-field hm-destination">
-              <span>Where</span>
-              <select value={city} onChange={(event) => setCity(event.target.value)} aria-label="Choose city">
-                <option>Lagos</option>
-              </select>
-            </label>
-            <label className="hm-search-field hm-search-text">
-              <span>Neighbourhood or stay</span>
-              <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Try Lekki, Ikeja..." aria-label="Search neighbourhood or stay" />
-            </label>
-            <label className="hm-search-field hm-guests">
-              <span>Who is coming?</span>
-              <select aria-label="Choose guest group" defaultValue="Any group">
-                <option>Any group</option>
-                <option>Solo traveller</option>
-                <option>Couple</option>
-                <option>Family</option>
-                <option>Friends</option>
-                <option>Business</option>
-              </select>
-            </label>
-            <button className="hm-search-submit" type="submit"><span>⌕</span><span className="hm-search-button-text">Find a stay</span></button>
+        {page === 'explore' && (
+        <section className="hm-search-wrap hm-search-standalone" aria-label="Find a stay">
+          <form className="hm-search" onSubmit={(event) => { event.preventDefault(); window.location.assign(`/explore?q=${encodeURIComponent(query.trim())}`) }}>
+            <label className="hm-search-field hm-destination"><span>City</span><select value={city} onChange={(event) => setCity(event.target.value)} aria-label="Choose city"><option>Lagos</option></select></label>
+            <label className="hm-search-field hm-search-text"><span>Area or stay</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Try Lekki, Ikeja..." aria-label="Search area or stay" /></label>
+            <label className="hm-search-field hm-guests"><span>Guests</span><select aria-label="Choose guest group" defaultValue="Any group"><option>Any group</option><option>Solo traveller</option><option>Couple</option><option>Family</option><option>Friends</option><option>Business</option></select></label>
+            <button className="hm-search-submit" type="submit"><span>⌕</span><span className="hm-search-button-text">Search stays</span></button>
           </form>
-          <div className="hm-search-footnote"><span>✦</span> Search the way you travel. Choose the stay that fits your plans.</div>
         </section>
         )}
 
@@ -333,6 +319,22 @@ export default function MarketplaceHome({ page = 'home' }: { page?: HomePage }) 
         </section>
         )}
 
+        {page === 'home' && (
+        <section className="hm-home-stays">
+          <div className="hm-home-stays-heading"><div><span className="hm-eyebrow">FIND YOUR NEXT STAY</span><h2>Stays worth seeing.</h2></div><a href="/explore">Explore all stays <span>→</span></a></div>
+          <div className="hm-home-categories" role="group" aria-label="Filter featured stays">
+            {categories.map((item) => <button type="button" key={item.label} className={category === item.label ? 'active' : ''} onClick={() => setCategory(item.label)}><span>{item.icon}</span>{item.label}</button>)}
+          </div>
+          {isSupabaseConfigured && liveStays === null ? <p role="status">Loading approved Lagos stays…</p> : visibleStays.length > 0 ? (
+            <div className="hm-stay-grid hm-home-stay-grid">
+              {visibleStays.slice(0,3).map((stay) => <article className="hm-stay-card" key={stay.id}>
+                <div className="hm-stay-image-wrap"><img className="hm-stay-image" src={stay.image} alt={stay.title} loading="lazy" />{!isSupabaseConfigured && <span className="hm-preview-tag">Preview</span>}<button className={saved.includes(stay.id) ? 'hm-save-button saved' : 'hm-save-button'} type="button" onClick={() => toggleSaved(stay.id)} aria-label={saved.includes(stay.id) ? 'Remove from saved stays' : 'Save stay'} aria-pressed={saved.includes(stay.id)}>{saved.includes(stay.id) ? '♥' : '♡'}</button></div>
+                <div className="hm-stay-card-content"><div className="hm-stay-location"><strong>{stay.area}, {stay.city}</strong><span>{stay.rating}</span></div><h3>{stay.title}</h3><p className="hm-stay-features">{stay.features.join(' · ')}</p><div className="hm-stay-bottom"><p><strong>{naira(guestFacingNightlyPrice(stay.price))}</strong> <span>/ night · fee included</span></p>{isSupabaseConfigured ? <button type="button" onClick={() => setSelectedStay(stay)}>Request to book ↗</button> : <button type="button" onClick={() => enquire(stay)}>Enquire ↗</button>}</div></div>
+              </article>)}
+            </div>
+          ) : <div className="hm-empty-state"><h3>No stays in this category yet.</h3><button type="button" onClick={() => setCategory('All stays')}>View all stays</button></div>}
+        </section>
+        )}
         {page === 'home' && (
         <section className="hm-trust-band" id="how-it-works">
           <div className="hm-trust-intro"><span className="hm-eyebrow">WHY HAMLET</span><h2>Booking a stay should feel simple.<br /><em>Trust should come standard.</em></h2><a className="hm-text-link" href="/how-it-works">See how HAMLET works →</a></div>
